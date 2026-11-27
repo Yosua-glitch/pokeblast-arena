@@ -53,9 +53,9 @@ export const StatusModal: React.FC<StatusModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="status-modal-title"
-      className="fixed inset-0 z-30 flex items-center justify-center bg-slate-950/75 p-4"
+      className="fixed inset-0 z-30 flex overflow-y-auto bg-slate-950/75 p-4 land:p-2"
     >
-      <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 shadow-2xl text-center">
+      <div className="m-auto w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 land:p-3 shadow-2xl text-center">
         <h2
           id="status-modal-title"
           className={`font-display text-3xl font-extrabold tracking-tight ${

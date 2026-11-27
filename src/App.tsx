@@ -360,7 +360,7 @@ export default function App() {
   }, [syncBodyState]);
 
   return (
-    <div className="relative w-screen h-screen bg-slate-950 overflow-hidden flex items-center justify-center">
+    <div className="relative w-screen h-dvh bg-slate-950 overflow-hidden flex items-center justify-center">
       {gameState === 'title' && (
         <TitleScreen
           selectedFighter={selectedFighter}
@@ -377,7 +377,7 @@ export default function App() {
 
       {/* Active Arena Viewport */}
       <div
-        className={`relative flex items-center justify-center w-full h-full p-2 sm:p-6 ${
+        className={`relative flex items-center justify-center w-full h-full p-2 sm:p-6 land:p-1! ${
           gameState === 'title' ? 'hidden' : 'flex'
         }`}
       >
@@ -389,7 +389,7 @@ export default function App() {
             tabIndex={0}
             data-testid="arena-canvas"
             aria-label="PokéBlast Arena game board"
-            className="block max-w-full max-h-[84vh] w-auto h-auto object-contain outline-none"
+            className="block max-w-full max-h-[84dvh] land:max-h-[calc(100dvh-16px)] w-auto h-auto object-contain outline-none"
           />
         </div>
       </div>

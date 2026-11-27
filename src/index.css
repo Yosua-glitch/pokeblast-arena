@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Varian khusus: deteksi layar sentuh & HP posisi miring (landscape) */
+@custom-variant touch (@media (pointer: coarse));
+@custom-variant notouch (@media (pointer: fine));
+@custom-variant land (@media (orientation: landscape) and (max-height: 540px));
+@custom-variant tland (@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px));
+
 @layer base {
   :root {
     --font-display: 'Outfit', system-ui, sans-serif;

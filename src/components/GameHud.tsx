@@ -35,17 +35,17 @@ export const GameHud: React.FC<GameHudProps> = ({
   const megaActive = player.megaTimer > 0;
 
   return (
-    <div className="fixed inset-0 pointer-events-none flex flex-col justify-between p-3 sm:p-4 z-20">
+    <div className="fixed inset-0 pointer-events-none flex flex-col justify-between p-3 sm:p-4 z-20 select-none">
       {/* Top Perimeter Bar */}
-      <div className="flex flex-wrap md:flex-nowrap items-start justify-between gap-2 sm:gap-3">
+      <div className="flex flex-wrap md:flex-nowrap items-start justify-between gap-2 sm:gap-3 tland:contents">
         {/* Top-Left: Player Vitality Sockets + Live Powerups + Mega Gauge + Desktop Voice Caption */}
-        <div className="order-1 flex flex-col items-start gap-1.5 max-w-[calc(100%-136px)] md:max-w-none">
+        <div className="order-1 flex flex-col items-start gap-1.5 max-w-[calc(100%-136px)] md:max-w-none tland:absolute tland:top-2 tland:left-[max(0.5rem,env(safe-area-inset-left))] tland:max-w-[210px]!">
         <div className="bg-slate-950/90 border border-slate-700/80 rounded-xl px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-lg flex items-center gap-2.5 sm:gap-3 w-full md:w-auto">
           <img
             src={player.portraitUrl}
             alt={player.name}
             referrerPolicy="no-referrer"
-            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg object-cover border shrink-0 ${
+            className={`w-9 h-9 sm:w-10 sm:h-10 tland:hidden rounded-lg object-cover border shrink-0 ${
               megaActive ? 'border-amber-300 ring-2 ring-amber-400/60' : 'border-slate-700'
             }`}
           />
@@ -75,7 +75,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             </div>
 
             {/* Live Bomber Stats */}
-            <div className="flex items-center gap-2 mt-0.5 text-xs font-mono-num text-slate-300">
+            <div className="flex flex-wrap items-center gap-x-2 mt-0.5 text-xs font-mono-num text-slate-300">
               <span title="Max Bombs">B:{player.bombCap}</span>
               <span aria-hidden="true">·</span>
               <span title="Blast Radius">F:{player.blast}</span>
@@ -136,7 +136,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
         {/* Top-Center: Mode-Specific Match HUD */}
         {hud.mode === 'boss_raid' && hud.boss ? (
-          <div className="order-3 md:order-2 w-full md:w-auto bg-slate-950/92 border border-orange-500/60 rounded-xl px-3.5 py-2 shadow-lg min-w-[220px] md:max-w-[340px]">
+          <div className="order-3 md:order-2 w-full md:w-auto bg-slate-950/92 border border-orange-500/60 rounded-xl px-3.5 py-2 shadow-lg min-w-[220px] md:max-w-[340px] tland:absolute tland:top-14 tland:right-[max(0.5rem,env(safe-area-inset-right))] tland:w-44 tland:min-w-0! tland:px-2">
             <div className="flex items-center gap-2.5">
               <img
                 src={hud.boss.portraitUrl}
@@ -170,7 +170,7 @@ export const GameHud: React.FC<GameHudProps> = ({
           </div>
         ) : (
           <div
-            className={`order-3 md:order-2 w-full md:w-auto px-4 py-1.5 sm:py-2 rounded-xl border shadow-lg text-center min-w-[175px] ${
+            className={`order-3 md:order-2 w-full md:w-auto px-4 py-1.5 sm:py-2 rounded-xl border shadow-lg text-center min-w-[175px] tland:absolute tland:top-14 tland:right-[max(0.5rem,env(safe-area-inset-right))] tland:w-44 tland:min-w-0! tland:px-2 ${
               hud.suddenDeathActive
                 ? 'bg-rose-950/95 border-rose-500'
                 : 'bg-slate-950/90 border-slate-700/80'
@@ -247,9 +247,9 @@ export const GameHud: React.FC<GameHudProps> = ({
         )}
 
         {/* Top-Right: Rivals/Allies + Utility Square Buttons */}
-        <div className="order-2 md:order-3 flex items-start gap-2.5 shrink-0">
+        <div className="order-2 md:order-3 flex items-start gap-2.5 shrink-0 tland:absolute tland:top-2 tland:right-[max(0.5rem,env(safe-area-inset-right))]">
           {rivals.length > 0 && (
-            <div className="hidden lg:flex items-center gap-3 bg-slate-950/90 border border-slate-700/80 rounded-xl px-3 py-2 shadow-lg">
+            <div className="hidden lg:flex tland:hidden! items-center gap-3 bg-slate-950/90 border border-slate-700/80 rounded-xl px-3 py-2 shadow-lg">
               {rivals.map((r) => (
                 <div key={r.slotIndex} className="flex items-center gap-1.5 text-xs">
                   <span
@@ -335,9 +335,9 @@ export const GameHud: React.FC<GameHudProps> = ({
       </div>
 
       {/* Bottom Perimeter: Skill & Action Dock + Mobile Touch Pad */}
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex items-end justify-between gap-4 tland:contents">
         {/* Mobile Touch D-Pad */}
-        <div className="md:hidden grid grid-cols-3 gap-1.5 pointer-events-auto">
+        <div className="hidden touch:grid grid-cols-3 gap-1.5 pointer-events-auto touch-none select-none tland:absolute tland:bottom-3 tland:left-[max(0.75rem,env(safe-area-inset-left))]">
           <div />
           <button
             type="button"
@@ -383,7 +383,7 @@ export const GameHud: React.FC<GameHudProps> = ({
         </div>
 
         {/* Desktop Compact Ability Strip */}
-        <div className="hidden md:flex items-center gap-3 bg-slate-950/90 border border-slate-700/80 rounded-xl px-4 py-2 shadow-lg mx-auto text-xs">
+        <div className="hidden notouch:md:flex items-center gap-3 bg-slate-950/90 border border-slate-700/80 rounded-xl px-4 py-2 shadow-lg mx-auto text-xs">
           <div className="flex items-center gap-2">
             <span className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono-num text-amber-300 font-bold">
               Space
@@ -437,7 +437,7 @@ export const GameHud: React.FC<GameHudProps> = ({
         </div>
 
         {/* Mobile Action Buttons */}
-        <div className="md:hidden flex items-center gap-1.5 pointer-events-auto">
+        <div className="hidden touch:flex items-center gap-1.5 pointer-events-auto touch-none select-none tland:grid tland:grid-cols-2 tland:place-items-center tland:gap-2 tland:absolute tland:bottom-3 tland:right-[max(0.75rem,env(safe-area-inset-right))]">
           <button
             type="button"
             aria-label="Kick or Throw Bomb"

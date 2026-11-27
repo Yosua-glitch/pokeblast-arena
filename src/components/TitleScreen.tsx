@@ -86,7 +86,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   const activeStadium = STADIUM_THEMES[stadiumTheme];
 
   return (
-    <main className="relative w-screen h-screen overflow-y-auto lg:overflow-hidden bg-slate-950 flex flex-col justify-between">
+    <main className="relative w-screen h-dvh overflow-y-auto lg:overflow-hidden land:overflow-y-auto! bg-slate-950 flex flex-col justify-between">
       {/* Full-bleed Key Art Backdrop */}
       <img
         src={TITLE_BG_URL}
@@ -167,9 +167,9 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
 
         {/* Two-Column Interactive Selection & RPG Fighter Dossier */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 land:grid-cols-12 gap-4 items-stretch">
           {/* Left 7 Cols: Mode Selector + Stadium Theme + 4 Pixel Fighters */}
-          <div className="lg:col-span-7 flex flex-col gap-3.5 justify-between">
+          <div className="lg:col-span-7 land:col-span-7 flex flex-col gap-3.5 justify-between">
             {/* 6 Game Modes */}
             <section aria-label="Game Mode">
               <div className="flex items-center justify-between mb-1.5">
@@ -306,7 +306,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           {/* Right 5 Cols: RPG Fighter Stat Dossier + Pixel Evolution Preview + Hexagonal Radar */}
           <aside
             aria-label="Fighter Stat Dossier"
-            className="lg:col-span-5 rounded-2xl bg-slate-900/92 border border-slate-700/80 p-3.5 flex flex-col justify-between gap-2 shadow-2xl"
+            className="lg:col-span-5 land:col-span-5 rounded-2xl bg-slate-900/92 border border-slate-700/80 p-3.5 flex flex-col justify-between gap-2 shadow-2xl"
           >
             {/* Dossier Header */}
             <div className="flex items-center gap-3 border-b border-slate-800 pb-2">
