@@ -40,7 +40,13 @@ export interface InputState {
   useSkill: boolean;
   actionThrowKick: boolean;
   megaEvolve?: boolean;
+  /** Arah analog (joystick layar sentuh), -1..1. Jika terisi, menggantikan up/down/left/right. */
+  moveX?: number;
+  moveY?: number;
 }
+
+/** Tombol aksi (on/off) pada InputState, tanpa sumbu analog. */
+export type ButtonInputKey = Exclude<keyof InputState, 'moveX' | 'moveY'>;
 
 export interface SimulationEvents {
   bombPlaced?: ElementType;
@@ -2186,6 +2192,12 @@ export function stepArena(
     if (input.right) mx += 1;
     if (input.up) my -= 1;
     if (input.down) my += 1;
+    const ax = input.moveX ?? 0;
+    const ay = input.moveY ?? 0;
+    if (ax !== 0 || ay !== 0) {
+      mx = ax;
+      my = ay;
+    }
     moveFighterOnGrid(state, player, mx, my, dt, events);
 
     if (input.placeBomb) {

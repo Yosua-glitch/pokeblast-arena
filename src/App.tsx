@@ -6,6 +6,7 @@ import { sound } from './game/audio';
 import { FIGHTERS, MODE_SPECS } from './game/fighters';
 import { ArenaRenderer, CANVAS_HEIGHT, CANVAS_WIDTH } from './game/renderer';
 import {
+  ButtonInputKey,
   InputState,
   createArenaState,
   createHudSnapshot,
@@ -51,6 +52,8 @@ export default function App() {
     useSkill: false,
     actionThrowKick: false,
     megaEvolve: false,
+    moveX: 0,
+    moveY: 0,
   });
   const pendingEdgeRef = useRef({
     placeBomb: false,
@@ -130,7 +133,12 @@ export default function App() {
     syncBodyState('title');
   }, [syncBodyState]);
 
-  const handleTouchInput = useCallback((key: keyof InputState, active: boolean) => {
+  const handleJoystick = useCallback((x: number, y: number) => {
+    touchInputRef.current.moveX = x;
+    touchInputRef.current.moveY = y;
+  }, []);
+
+  const handleTouchInput = useCallback((key: ButtonInputKey, active: boolean) => {
     touchInputRef.current[key] = active;
     if (
       active &&
@@ -230,6 +238,8 @@ export default function App() {
         useSkill: false,
         actionThrowKick: false,
         megaEvolve: false,
+        moveX: 0,
+        moveY: 0,
       };
     };
 
@@ -276,6 +286,8 @@ export default function App() {
           useSkill: pendingEdgeRef.current.useSkill,
           actionThrowKick: pendingEdgeRef.current.actionThrowKick,
           megaEvolve: pendingEdgeRef.current.megaEvolve,
+          moveX: touch.moveX,
+          moveY: touch.moveY,
         };
         pendingEdgeRef.current.placeBomb = false;
         pendingEdgeRef.current.useSkill = false;
@@ -402,6 +414,7 @@ export default function App() {
           onPause={handlePause}
           onRestart={handleStartFromTitle}
           onTouchInput={handleTouchInput}
+          onJoystick={handleJoystick}
         />
       )}
 

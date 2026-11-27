@@ -1,5 +1,6 @@
 import React from 'react';
-import { InputState } from '../game/rules';
+import { ButtonInputKey } from '../game/rules';
+import { VirtualJoystick } from './VirtualJoystick';
 import { HudSnapshot } from '../game/types';
 
 interface GameHudProps {
@@ -8,7 +9,8 @@ interface GameHudProps {
   onToggleMute: () => void;
   onPause: () => void;
   onRestart: () => void;
-  onTouchInput: (key: keyof InputState, active: boolean) => void;
+  onTouchInput: (key: ButtonInputKey, active: boolean) => void;
+  onJoystick: (x: number, y: number) => void;
 }
 
 function formatTimer(sec: number): string {
@@ -25,6 +27,7 @@ export const GameHud: React.FC<GameHudProps> = ({
   onPause,
   onRestart,
   onTouchInput,
+  onJoystick,
 }) => {
   const player = hud.fighters[0];
   const rivals = hud.fighters.slice(1);
@@ -336,50 +339,9 @@ export const GameHud: React.FC<GameHudProps> = ({
 
       {/* Bottom Perimeter: Skill & Action Dock + Mobile Touch Pad */}
       <div className="flex items-end justify-between gap-4 tland:contents">
-        {/* Mobile Touch D-Pad */}
-        <div className="hidden touch:grid grid-cols-3 gap-1.5 pointer-events-auto touch-none select-none tland:absolute tland:bottom-3 tland:left-[max(0.75rem,env(safe-area-inset-left))]">
-          <div />
-          <button
-            type="button"
-            aria-label="Move Up"
-            onPointerDown={() => onTouchInput('up', true)}
-            onPointerUp={() => onTouchInput('up', false)}
-            onPointerLeave={() => onTouchInput('up', false)}
-            className="w-11 h-11 rounded-lg bg-slate-900/90 border border-slate-700 text-white font-bold"
-          >
-            ▲
-          </button>
-          <div />
-          <button
-            type="button"
-            aria-label="Move Left"
-            onPointerDown={() => onTouchInput('left', true)}
-            onPointerUp={() => onTouchInput('left', false)}
-            onPointerLeave={() => onTouchInput('left', false)}
-            className="w-11 h-11 rounded-lg bg-slate-900/90 border border-slate-700 text-white font-bold"
-          >
-            ◀
-          </button>
-          <button
-            type="button"
-            aria-label="Move Down"
-            onPointerDown={() => onTouchInput('down', true)}
-            onPointerUp={() => onTouchInput('down', false)}
-            onPointerLeave={() => onTouchInput('down', false)}
-            className="w-11 h-11 rounded-lg bg-slate-900/90 border border-slate-700 text-white font-bold"
-          >
-            ▼
-          </button>
-          <button
-            type="button"
-            aria-label="Move Right"
-            onPointerDown={() => onTouchInput('right', true)}
-            onPointerUp={() => onTouchInput('right', false)}
-            onPointerLeave={() => onTouchInput('right', false)}
-            className="w-11 h-11 rounded-lg bg-slate-900/90 border border-slate-700 text-white font-bold"
-          >
-            ▶
-          </button>
+        {/* Mobile Analog Joystick (segala arah) */}
+        <div className="hidden touch:block w-32 h-32 shrink-0 pointer-events-auto touch-none select-none tland:w-28 tland:h-28 tland:absolute tland:bottom-3 tland:left-[max(1rem,env(safe-area-inset-left))]">
+          <VirtualJoystick onMove={onJoystick} />
         </div>
 
         {/* Desktop Compact Ability Strip */}
